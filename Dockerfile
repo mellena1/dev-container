@@ -64,15 +64,13 @@ RUN curl -fsSL https://bun.sh/install | bash
 # Create node symlink for OpenCode compatibility
 RUN ln -sf /home/dev/.bun/bin/bun /home/dev/.bun/bin/node
 
-# Install OpenCode via Bun (using full path since PATH not updated yet)
-RUN /home/dev/.bun/bin/bun install -g opencode-ai
+# Install OpenCode V2 via Bun (provides `opencode2` binary)
+RUN /home/dev/.bun/bin/bun install -g --trust @opencode/cli@beta
 
 # Set environment variables for dev user
 ENV PATH="/usr/local/go/bin:/home/dev/.bun/bin:${PATH}"
 ENV GOPATH="/home/dev/go"
 ENV GOBIN="$GOPATH/bin"
-# Force opencode to use glibc binary (not musl)
-ENV OPENCODE_BIN_PATH="/home/dev/.bun/install/global/node_modules/opencode-linux-x64/bin/opencode"
 
 # Clone dotfiles from public repository and use stow to create symlinks
 RUN git clone https://github.com/mellena1/dotfiles.git /home/dev/.dotfiles && \
