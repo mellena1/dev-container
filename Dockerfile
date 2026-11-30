@@ -65,7 +65,7 @@ RUN curl -fsSL https://bun.sh/install | bash
 RUN ln -sf /home/dev/.bun/bin/bun /home/dev/.bun/bin/node
 
 # Install OpenCode V2 via Bun (provides `opencode2` binary)
-RUN /home/dev/.bun/bin/bun install -g --trust @opencode/cli@beta
+RUN /home/dev/.bun/bin/bun install -g --trust @opencode/cli@latest
 
 # Set environment variables for dev user
 ENV PATH="/usr/local/go/bin:/home/dev/.bun/bin:${PATH}"
